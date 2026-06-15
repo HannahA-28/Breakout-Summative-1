@@ -54,9 +54,9 @@ namespace Breakout_Summative
 
             base.Initialize();
 
-            paddle = new Paddle(paddleTexture, new Rectangle(50, 520, 100, 20), Vector2.Zero, Color.White);
+            paddle = new Paddle(paddleTexture, new Rectangle(50, 520, 90, 20), Vector2.Zero, Color.White);
 
-            ball = new Ball(ballTexture, new Rectangle(10, 400, 10, 10), new Vector2(2, 2), Color.White);
+            ball = new Ball(ballTexture, new Rectangle(10, 400, 20, 20), new Vector2(2, 2), Color.White);
 
             int rowX = 45;
 
@@ -69,12 +69,9 @@ namespace Breakout_Summative
                 bricks.Add(new Brick(brickTexture, new Rectangle(rowX, 165, 50, 20), Color.Blue));
                 bricks.Add(new Brick(brickTexture, new Rectangle(rowX, 195, 50, 20), Color.Purple));
 
-
-
                 rowX += 60;
 
             }
-
 
         }
 
@@ -82,12 +79,12 @@ namespace Breakout_Summative
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            paddleTexture = Content.Load<Texture2D>("Images/paddle");
-            ballTexture = Content.Load<Texture2D>("Images/circle");
-            brickTexture = Content.Load<Texture2D>("Images/rectangle");
-            titleTexture = Content.Load<Texture2D>("Images/intro");
-            scoreFont = Content.Load<SpriteFont>("Fonts/scoreFont");
-            spriteFont = Content.Load<SpriteFont>("Fonts/spriteFont");
+            paddleTexture = Content.Load<Texture2D>("paddle");
+            ballTexture = Content.Load<Texture2D>("circle");
+            brickTexture = Content.Load<Texture2D>("rectangle");
+            titleTexture = Content.Load<Texture2D>("intro");
+            scoreFont = Content.Load<SpriteFont>("scoreFont");
+            spriteFont = Content.Load<SpriteFont>("spriteFont");
 
 
             // TODO: use this.Content to load your game content here
@@ -167,18 +164,18 @@ namespace Breakout_Summative
 
             else if (screen == Screen.Lose)
             {
-                _spriteBatch.DrawString(spriteFont, "GAME OVER", new Vector2(225, 200), Color.Red);
-                _spriteBatch.DrawString(scoreFont, $"SCORE: {score}", new Vector2(330, 300), Color.White);
-                _spriteBatch.DrawString(scoreFont, $"ESC to Quit", new Vector2(330, 350), Color.White);
+                _spriteBatch.DrawString(spriteFont, "GAME OVER", new Vector2(250, 200), Color.Red);
+                _spriteBatch.DrawString(scoreFont, $"SCORE: {score}", new Vector2(350, 300), Color.White);
+                _spriteBatch.DrawString(scoreFont, $"ESC to Quit", new Vector2(350, 350), Color.White);
 
             }
 
             else if (screen == Screen.Win)
             {
                 _spriteBatch.Draw(brickTexture, window, Color.White);
-                _spriteBatch.DrawString(spriteFont, "YOU WIN", new Vector2(240, 200), Color.CornflowerBlue);
-                _spriteBatch.DrawString(scoreFont, $"SCORE: {score}", new Vector2(330, 300), Color.Black);
-                _spriteBatch.DrawString(scoreFont, $"ESC to Quit", new Vector2(330, 350), Color.Black);
+                _spriteBatch.DrawString(spriteFont, "YOU WIN", new Vector2(250, 200), Color.CornflowerBlue);
+                _spriteBatch.DrawString(scoreFont, $"SCORE: {score}", new Vector2(350, 300), Color.Black);
+                _spriteBatch.DrawString(scoreFont, $"ESC to Quit", new Vector2(350, 350), Color.Black);
 
             }
             _spriteBatch.End();

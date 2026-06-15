@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
+using System.ComponentModel.Design;
 using System.Linq;
-using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,7 +17,7 @@ namespace Breakout_Summative.Content
         private Texture2D _texture;
         private Color _color;
 
-        private Ball(Texture2D texture, Rectangle location, Vector2 speed, Color color)
+        public Ball(Texture2D texture, Rectangle location, Vector2 speed, Color color)
         {
             _location = location;
             _texture = texture;
@@ -44,7 +44,7 @@ namespace Breakout_Summative.Content
                 _speed.X *= -1;
             }
 
-            if (_location.IntersectsWith(paddle.Location))
+            if (_location.Intersects(paddle.Location))
             {
                 if (_location.X <= paddle.X) // hits lefts
                 {
@@ -56,77 +56,79 @@ namespace Breakout_Summative.Content
                 }
                 if (!(paddle.Speed.X * _speed.X > 0))
                     _speed.X *= -1;
-
-                for (int i = 0; i < bricks.Count; i++)
-                {
-                    if (_location.Intersect(bricks[i].Rect))
-                    {
-                        collisionX = true;
-                        bricks.Remove(bricks[i]);
-                        i--;
-                    }
-                }
-                if (collisionX)
-                {
-                    _location.X -= (int)_speed.X;
-                    _speed.X *= -1;
-                    collisionX = false;
-                }
-
-                //vertical movement
-                _location.Y += (int)_speed.Y;
-                if (_location.Top <= 0)
-                {
-                    _location.Y -= (int)_speed.Y;
-                    _speed.Y *= -1;
-                }
-                if (_location.Intersect(paddle.Location))
-                {
-                    _location.Y -= (int)_speed.Y;
-                    _speed.Y *= -1;
-
-                    //if the paddle and ball are moving in the same direction
-                    if (paddle._speed.X * _speed.X > 0)
-                    {
-                        _speed.X *= 2;
-                    }
-                    else if (paddle._speed.X * _speed.X < 0)
-                    {
-                        _speed.X /= 2;
-                    }
-                    if (_speed.X > 0)
-                        _speed.X = MathHelper.Clamp(_speed.X, 1f, 8f);
-                    else if (_speed.X < 0)
-                        _speed.X = MathHelper.Clamp(_speed.X, -8f, -1f);
-                }
-
-                for (int i = 0; i < bricks.Count; i++)
-                {
-                    if (_location.Intersects(bricks[i].Rect))
-                    {
-                        collisionY = true;
-                        bricks.Remove(bricks[i]);
-                        i--;
-                    }
-                }
-                if(collisionY == true)
-                {
-                    _location.Y -= (int)_speed.Y;
-                    _speed.Y *= -1;
-                    collisionY = false;
-                }
-                public Rectangle Location
-                {
-                    get { return _location; }
-                    set { _location = value; }
-                }
-                public Vector2 Speed
-                {
-                    get { return _speed; }
-                    set { _speed = value; }
-                }
-
             }
+
+            for (int i = 0; i < bricks.Count; i++)
+            {
+                if (_location.Intersects(bricks[i].Rect))
+                {
+                    collisionX = true;
+                    bricks.Remove(bricks[i]);
+                    i--;
+                }
+            }
+            if (collisionX)
+            {
+                _location.X -= (int)_speed.X;
+                _speed.X *= -1;
+                collisionX = false;
+            }
+
+            //vertical movement
+            _location.Y += (int)_speed.Y;
+            if (_location.Top <= 0)
+            {
+                _location.Y -= (int)_speed.Y;
+                _speed.Y *= -1;
+            }
+            if (_location.Intersects(paddle.Location))
+            {
+                _location.Y -= (int)_speed.Y;
+                _speed.Y *= -1;
+
+                //if the paddle and ball are moving in the same direction
+                if (paddle._speed.X * _speed.X > 0)
+                {
+                    _speed.X *= 2;
+                }
+                else if (paddle._speed.X * _speed.X < 0)
+                {
+                    _speed.X /= 2;
+                }
+                if (_speed.X > 0)
+                    _speed.X = MathHelper.Clamp(_speed.X, 1f, 8f);
+                else if (_speed.X < 0)
+                    _speed.X = MathHelper.Clamp(_speed.X, -8f, -1f);
+            }
+
+            for (int i = 0; i < bricks.Count; i++)
+            {
+                if (_location.Intersects(bricks[i].Rect))
+                {
+                    collisionY = true;
+                    bricks.Remove(bricks[i]);
+                    i--;
+                }
+            }
+
+            if (collisionY == true)
+            {
+                _location.Y -= (int)_speed.Y;
+                _speed.Y *= -1;
+                collisionY = false;
+            }
+        }
+        public Rectangle Location
+        {
+            get { return _location; }
+            set { _location = value; }
+        }
+        public Vector2 Speed
+        {
+            get { return _speed; }
+            set { _speed = value; }
         }
     }
 }
+    
+
